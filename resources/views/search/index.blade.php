@@ -11,7 +11,7 @@
         <form action="{{ route('search') }}" method="GET">
             <div class="relative">
                 <input type="text" name="q" value="{{ $query }}"
-                    placeholder="Search Twixter…" autofocus
+                    placeholder="Search Twitter…" autofocus
                     class="w-full bg-gray-100 rounded-full py-2.5 pl-10 pr-4 text-sm
                            focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white">
                 <svg class="absolute left-3 top-2.5 w-4 h-4 text-gray-400"
@@ -38,7 +38,7 @@
                     <div class="flex-1 min-w-0">
                         <a href="{{ route('profile.show', $u->username) }}"
                            class="font-bold text-sm hover:underline block truncate">{{ $u->name }}</a>
-                        <p class="text-gray-500 text-xs">@{{ $u->username }}</p>
+                        <p class="text-gray-500 text-xs"><span>@</span>{{ $u->username }}</p>
                         @if ($u->bio)
                             <p class="text-gray-600 text-xs mt-0.5 truncate">{{ $u->bio }}</p>
                         @endif
@@ -78,7 +78,7 @@
 
     @else
         <div class="p-12 text-center text-gray-400">
-            <p class="font-semibold mb-1">Search Twixter</p>
+            <p class="font-semibold mb-1">Search Twitter</p>
             <p class="text-sm">Search for people, usernames, or keywords.</p>
         </div>
     @endif

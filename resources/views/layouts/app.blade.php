@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Twixter @yield('title')</title>
+    <title>Twitter @yield('title')</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-white min-h-screen">
@@ -75,7 +75,7 @@
                  class="w-9 h-9 rounded-full object-cover shrink-0">
             <div class="flex-1 min-w-0">
                 <p class="font-bold text-sm truncate">{{ Auth::user()->name }}</p>
-                <p class="text-gray-500 text-xs truncate">@{{ Auth::user()->username }}</p>
+                <p class="text-gray-500 text-xs truncate"><span>@</span>{{ Auth::user()->username }}</p>
             </div>
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
@@ -111,7 +111,7 @@
         {{-- Search bar --}}
         <form action="{{ route('search') }}" method="GET" class="mb-4">
             <div class="relative">
-                <input type="text" name="q" placeholder="Search Twixter"
+                <input type="text" name="q" placeholder="Search Twitter"
                     value="{{ request('q') }}"
                     class="w-full bg-gray-100 rounded-full py-2.5 pl-10 pr-4 text-sm
                            focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white">

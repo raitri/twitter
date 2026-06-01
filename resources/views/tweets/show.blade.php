@@ -23,7 +23,7 @@
             <div>
                 <a href="{{ route('profile.show', $tweet->user->username) }}"
                    class="font-bold hover:underline block">{{ $tweet->user->name }}</a>
-                <p class="text-gray-500 text-sm">@{{ $tweet->user->username }}</p>
+                <p class="text-gray-500 text-sm"><span>@</span>{{ $tweet->user->username }}</p>
             </div>
         </div>
 
@@ -137,7 +137,7 @@
                     <div class="flex items-center gap-1.5 flex-wrap">
                         <a href="{{ route('profile.show', $comment->user->username) }}"
                            class="font-bold text-sm hover:underline">{{ $comment->user->name }}</a>
-                        <span class="text-gray-500 text-sm">@{{ $comment->user->username }}</span>
+                        <span class="text-gray-500 text-sm"><span>@</span>{{ $comment->user->username }}</span>
                         <span class="text-gray-400 text-xs">·</span>
                         <span class="text-gray-400 text-xs">{{ $comment->created_at->diffForHumans() }}</span>
 

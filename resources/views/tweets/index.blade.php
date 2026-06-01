@@ -73,7 +73,7 @@
                     <div class="flex-1 min-w-0">
                         <a href="{{ route('profile.show', $u->username) }}"
                            class="font-bold text-sm hover:underline block truncate">{{ $u->name }}</a>
-                        <p class="text-gray-500 text-xs truncate">@{{ $u->username }}</p>
+                        <p class="text-gray-500 text-xs truncate"><span>@</span>{{ $u->username }}</p>
                     </div>
                     <form method="POST" action="{{ route('follow.toggle', $u) }}">
                         @csrf

@@ -15,7 +15,7 @@
                 <a href="{{ route('profile.show', $tweet->user->username) }}"
                    onclick="event.stopPropagation()"
                    class="font-bold text-gray-900 hover:underline text-sm">{{ $tweet->user->name }}</a>
-                <span class="text-gray-500 text-sm">@{{ $tweet->user->username }}</span>
+                <span class="text-gray-500 text-sm"><span>@</span>{{ $tweet->user->username }}</span>
                 <span class="text-gray-400 text-sm">·</span>
                 <span class="text-gray-400 text-sm">{{ $tweet->created_at->diffForHumans() }}</span>
 

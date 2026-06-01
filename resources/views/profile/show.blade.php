@@ -17,7 +17,7 @@
     </div>
 
     {{-- Header image --}}
-    <div class="h-40 bg-gradient-to-r from-blue-400 to-blue-600 relative overflow-hidden">
+    <div class="h-40 bg-gradient-to-r from-blue-400 to-blue-600 relative">
         @if ($user->header_image)
             <img src="{{ asset('storage/' . $user->header_image) }}" alt=""
                  class="w-full h-full object-cover">
@@ -58,7 +58,7 @@
     {{-- Bio & meta --}}
     <div class="px-4 pb-4 border-b border-gray-200">
         <h2 class="text-2xl font-bold">{{ $user->name }}</h2>
-        <p class="text-gray-500 text-sm">@{{ $user->username }}</p>
+        <p class="text-gray-500 text-sm"><span>@</span>{{ $user->username }}</p>
 
         @if ($user->bio)
             <p class="mt-3 text-gray-900 text-sm">{{ $user->bio }}</p>
