@@ -13,15 +13,18 @@ class User extends Authenticatable
     protected $fillable = [
         'name', 'username', 'email', 'password',
         'bio', 'location', 'website', 'avatar', 'header_image',
+        'private_account', 'email_notifications',
     ];
 
     protected $hidden = ['password', 'remember_token'];
 
     protected $casts = [
-        'email_verified_at' => 'datetime',
-        'password' => 'hashed',
+        'email_verified_at'   => 'datetime',
+        'password'            => 'hashed',
+        'private_account'     => 'boolean',
+        'email_notifications' => 'boolean',
     ];
-    
+
     public function tweets()
     {
         return $this->hasMany(Tweet::class);
@@ -42,13 +45,11 @@ class User extends Authenticatable
         return $this->hasMany(Comment::class);
     }
 
-    /** Users this user follows */
     public function followings()
     {
         return $this->belongsToMany(User::class, 'follows', 'follower_id', 'following_id');
     }
 
-    /** Users who follow this user */
     public function followers()
     {
         return $this->belongsToMany(User::class, 'follows', 'following_id', 'follower_id');

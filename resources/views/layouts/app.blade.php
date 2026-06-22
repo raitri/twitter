@@ -12,10 +12,8 @@
 
     <aside class="w-64 fixed h-screen flex flex-col py-4 px-3 border-r border-gray-200 bg-white z-10">
 
-        {{-- Logo --}}
         <a href="{{ route('home') }}" class="text-blue-500 text-4xl font-bold mb-4 px-3 block">🐦</a>
 
-        {{-- Navigation --}}
         <nav class="flex flex-col gap-1 flex-1">
             <a href="{{ route('home') }}"
                class="flex items-center gap-4 rounded-full px-4 py-3 text-lg font-medium hover:bg-gray-100 transition
@@ -32,8 +30,7 @@
                class="flex items-center gap-4 rounded-full px-4 py-3 text-lg font-medium hover:bg-gray-100 transition
                       {{ request()->routeIs('explore') ? 'font-extrabold' : 'text-gray-800' }}">
                 <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                          d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
                 </svg>
                 Explore
             </a>
@@ -58,7 +55,18 @@
                 Profile
             </a>
 
-            {{-- Tweet button --}}
+            <a href="{{ route('settings') }}"
+               class="flex items-center gap-4 rounded-full px-4 py-3 text-lg font-medium hover:bg-gray-100 transition
+                      {{ request()->routeIs('settings*') ? 'font-extrabold' : 'text-gray-800' }}">
+                <svg class="w-6 h-6 shrink-0" fill="{{ request()->routeIs('settings*') ? 'currentColor' : 'none' }}"
+                     stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+                Settings
+            </a>
+
             <div class="mt-4 px-1">
                 <button onclick="document.getElementById('tweet-modal').classList.remove('hidden')"
                     class="w-full bg-blue-500 hover:bg-blue-600 text-white font-bold rounded-full py-3 text-base transition">
@@ -68,7 +76,6 @@
             @endauth
         </nav>
 
-        {{-- User card + logout --}}
         @auth
         <div class="flex items-center gap-3 hover:bg-gray-100 rounded-full px-3 py-2 cursor-pointer">
             <img src="{{ Auth::user()->avatar_url }}" alt=""
@@ -89,8 +96,6 @@
     </aside>
 
     <main class="flex-1 ml-64 mr-72 min-h-screen border-r border-gray-200">
-
-        {{-- Flash messages --}}
         @if (session('success'))
             <div class="bg-blue-50 border-b border-blue-200 text-blue-700 px-4 py-3 text-sm">
                 {{ session('success') }}
@@ -107,8 +112,6 @@
 
     <aside class="w-72 fixed right-0 top-0 h-screen py-4 px-4 overflow-y-auto hidden lg:block"
            style="left: calc(50% + 320px); max-width: 288px;">
-
-        {{-- Search bar --}}
         <form action="{{ route('search') }}" method="GET" class="mb-4">
             <div class="relative">
                 <input type="text" name="q" placeholder="Search Twitter"
@@ -122,7 +125,6 @@
                 </svg>
             </div>
         </form>
-
         @yield('sidebar')
     </aside>
 </div>
@@ -147,14 +149,11 @@
                             maxlength="280" rows="4"
                             class="w-full text-xl placeholder-gray-400 outline-none resize-none bg-transparent"
                             required></textarea>
-
-                        {{-- Image preview --}}
                         <div id="modal-preview-wrap" class="hidden mt-2 relative w-fit">
                             <img id="modal-preview" src="" alt="" class="max-h-48 rounded-2xl border border-gray-200 object-cover">
                             <button type="button" onclick="clearImage('modal')"
                                 class="absolute top-1.5 right-1.5 bg-black/60 hover:bg-black/80 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold transition">✕</button>
                         </div>
-
                         <div class="border-t border-gray-100 pt-3 flex items-center justify-between mt-2">
                             <div class="flex items-center gap-3">
                                 <label class="cursor-pointer text-blue-500 hover:text-blue-600">
@@ -183,12 +182,9 @@
     document.getElementById('modal-tweet-body').addEventListener('input', function () {
         document.getElementById('modal-char-count').textContent = 280 - this.value.length;
     });
-
-    // Close modal when clicking the backdrop
     document.getElementById('tweet-modal').addEventListener('click', function (e) {
         if (e.target === this) this.classList.add('hidden');
     });
-
     function previewImage(prefix, input) {
         if (!input.files || !input.files[0]) return;
         const reader = new FileReader();
@@ -198,7 +194,6 @@
         };
         reader.readAsDataURL(input.files[0]);
     }
-
     function clearImage(prefix) {
         document.getElementById(prefix + '-preview-wrap').classList.add('hidden');
         document.getElementById(prefix + '-preview').src = '';
