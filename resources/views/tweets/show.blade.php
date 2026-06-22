@@ -27,7 +27,7 @@
             </div>
         </div>
 
-        <p class="text-xl leading-relaxed break-words">{{ $tweet->body }}</p>
+        <p class="text-xl leading-relaxed break-words">{!! $tweet->linked_body !!}</p>
 
         @if ($tweet->image)
             <div class="mt-3 rounded-2xl overflow-hidden">

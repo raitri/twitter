@@ -30,4 +30,15 @@ class Tweet extends Model
     {
         return $this->hasMany(Comment::class);
     }
+
+    public function getLinkedBodyAttribute(): string
+    {
+        return preg_replace(
+            '/#(\w+)/',
+            '<a href="' . url('/search') . '?q=$1" 
+            onclick="event.stopPropagation()" 
+            class="text-blue-500 hover:underline font-medium">#$1</a>',
+            e($this->body)
+        );
+    }
 }

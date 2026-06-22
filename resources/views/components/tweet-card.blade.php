@@ -33,7 +33,7 @@
             </div>
 
             {{-- Body --}}
-            <p class="text-gray-900 mt-1 text-sm leading-relaxed break-words">{{ $tweet->body }}</p>
+            <p class="text-gray-900 mt-1 text-sm leading-relaxed break-words">{!! $tweet->linked_body !!}</p>
 
             {{-- Attached image --}}
             @if ($tweet->image)

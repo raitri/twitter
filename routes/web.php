@@ -55,6 +55,10 @@ Route::middleware('auth')->group(function () {
     Route::get ('/settings/profile',   [ProfileController::class, 'edit'])  ->name('profile.edit');
     Route::put ('/settings/profile',   [ProfileController::class, 'update'])->name('profile.update');
 
+    // Followers / Following lists
+    Route::get('/profile/{username}/followers', [ProfileController::class, 'followers'])->name('profile.followers');
+    Route::get('/profile/{username}/following', [ProfileController::class, 'following'])->name('profile.following');
+
     // Search
     Route::get('/search', [SearchController::class, 'index'])->name('search');
 });
