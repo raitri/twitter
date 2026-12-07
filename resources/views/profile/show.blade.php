@@ -131,6 +131,20 @@
         </div>
     </div>
 
+    {{-- Pinned tweet --}}
+    @if ($pinnedTweet && $tweets->currentPage() === 1)
+        <div>
+            <div class="px-4 pt-2 pb-0 flex items-center gap-1.5 text-gray-500 text-xs">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M16 3H8v2h1v5l-3 3v2h5v6l1 1 1-1v-6h5v-2l-3-3V5h1V3z"/>
+                </svg>
+                Pinned Tweet
+            </div>
+            @include('components.tweet-card', ['tweet' => $pinnedTweet])
+        </div>
+    @endif
+
     @forelse ($tweets as $item)
         <div>
             @if ($item['is_retweet'])
@@ -145,13 +159,15 @@
             @include('components.tweet-card', ['tweet' => $item['tweet']])
         </div>
     @empty
-        <div class="p-12 text-center text-gray-400">
-            @if (Auth::id() === $user->id)
-                <p>You haven't tweeted yet — share something!</p>
-            @else
-                <p>{{ $user->name }} hasn't tweeted yet.</p>
-            @endif
-        </div>
+        @unless ($pinnedTweet)
+            <div class="p-12 text-center text-gray-400">
+                @if (Auth::id() === $user->id)
+                    <p>You haven't tweeted yet — share something!</p>
+                @else
+                    <p>{{ $user->name }} hasn't tweeted yet.</p>
+                @endif
+            </div>
+        @endunless
     @endforelse
 
     <div class="p-4">{{ $tweets->links() }}</div>

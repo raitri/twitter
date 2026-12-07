@@ -13,16 +13,29 @@ class ProfileController extends Controller
     {
         $user = User::where('username', $username)->firstOrFail();
 
+        // Pinned tweet
+        $pinnedTweet = $user->tweets()
+            ->with(['user','likes','retweets','comments','quotedTweet.user'])
+            ->whereKey($user->pinned_tweet_id)
+            ->first();
+
         // Own tweets
         $ownTweets = $user->tweets()
-            ->with(['user', 'likes', 'retweets', 'comments'])
+            ->when($pinnedTweet, function ($query) use ($pinnedTweet) {
+                $query->where('id', '!=', $pinnedTweet->id);
+            })
+            ->with(['user', 'likes', 'retweets', 'comments', 'quotedTweet.user'])
             ->get()
             ->map(fn($t) => ['tweet' => $t, 'is_retweet' => false, 'sort_time' => $t->created_at]);
 
         // Retweeted tweets
         $retweetedTweets = $user->retweets()
-            ->with(['tweet.user', 'tweet.likes', 'tweet.retweets', 'tweet.comments'])
+            ->with(['tweet.user', 'tweet.likes', 'tweet.retweets', 'tweet.comments', 'tweet.quotedTweet.user'])
             ->get()
+            ->filter(fn($r) =>
+                $r->tweet &&
+                (!$pinnedTweet || $r->tweet->id !== $pinnedTweet->id)
+            )
             ->map(fn($r) => ['tweet' => $r->tweet, 'is_retweet' => true, 'sort_time' => $r->created_at]);
 
         // Merge and sort newest first, then paginate manually
@@ -45,7 +58,7 @@ class ProfileController extends Controller
         $followingCount = $user->followings()->count();
         $tweetCount     = $user->tweets()->count();
 
-        return view('profile.show', compact('user', 'tweets', 'followersCount', 'followingCount', 'tweetCount'));
+        return view('profile.show', compact('user', 'tweets', 'pinnedTweet', 'followersCount', 'followingCount', 'tweetCount'));
     }
 
     public function followers(string $username)

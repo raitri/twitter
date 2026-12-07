@@ -10,6 +10,7 @@ use App\Http\Controllers\RetweetController;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\TweetController;
+use App\Http\Controllers\BookmarkController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function () {
@@ -33,6 +34,14 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/tweets/{tweet}/like',    [LikeController::class,    'toggle'])->name('likes.toggle');
     Route::post('/tweets/{tweet}/retweet', [RetweetController::class, 'toggle'])->name('retweets.toggle');
+
+    Route::get('/bookmarks', [BookmarkController::class, 'index'])->name('bookmarks.index');
+    Route::post('/tweets/{tweet}/bookmark',[BookmarkController::class, 'toggle'])->name('bookmarks.toggle');
+
+    Route::get('/tweets/{tweet}/quote',[TweetController::class, 'quote'])->name('tweets.quote');
+    Route::post('/tweets/{tweet}/quote',[TweetController::class, 'storeQuote'])->name('tweets.quote.store');
+
+    Route::post('/tweets/{tweet}/pin',[TweetController::class, 'togglePin'])->name('tweets.pin');
 
     Route::post('/tweets/{tweet}/comments', [CommentController::class, 'store'])->name('comments.store');
     Route::delete('/comments/{comment}',      [CommentController::class, 'destroy'])->name('comments.destroy');

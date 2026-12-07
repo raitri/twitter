@@ -46,6 +46,17 @@
             </a>
 
             @auth
+            <a href="{{ route('bookmarks.index') }}"
+               class="flex items-center gap-4 rounded-full px-4 py-3 text-lg font-medium hover:bg-gray-100 transition
+                      {{ request()->routeIs('bookmarks.*') ? 'font-extrabold' : 'text-gray-800' }}">
+                <svg class="w-6 h-6 shrink-0" fill="{{ request()->routeIs('bookmarks.*') ? 'currentColor' : 'none' }}"
+                     stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-4-7 4V5z"/>
+                </svg>
+                Bookmarks
+            </a>
+            
             <a href="{{ route('profile.show', Auth::user()->username) }}"
                class="flex items-center gap-4 rounded-full px-4 py-3 text-lg font-medium text-gray-800 hover:bg-gray-100 transition">
                 <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">

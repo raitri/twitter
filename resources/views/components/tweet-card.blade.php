@@ -20,7 +20,18 @@
                 <span class="text-gray-400 text-sm">{{ $tweet->created_at->diffForHumans() }}</span>
 
                 @if (Auth::id() === $tweet->user_id)
-                    <div class="ml-auto" onclick="event.stopPropagation()">
+                    <div class="ml-auto flex items-center gap-2" onclick="event.stopPropagation()">
+                        <form method="POST" action="{{ route('tweets.pin', $tweet) }}">
+                            @csrf
+                            <button type="submit"
+                                title="{{ Auth::user()->hasPinned($tweet) ? 'Unpin from profile' : 'Pin to your profile' }}"
+                                class="transition {{ Auth::user()->hasPinned($tweet) ? 'text-blue-500' : 'text-gray-300 hover:text-blue-500' }}">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M16 3H8v2h1v5l-3 3v2h5v6l1 1 1-1v-6h5v-2l-3-3V5h1V3z"/>
+                                </svg>
+                            </button>
+                        </form>
                         <form method="POST" action="{{ route('tweets.destroy', $tweet) }}"
                               onsubmit="return confirm('Delete this tweet?')">
                             @csrf
@@ -43,6 +54,11 @@
                 </div>
             @endif
 
+            {{-- Quoted tweet --}}
+            @if ($tweet->quotedTweet)
+                @include('components.quoted-tweet', ['quotedTweet' => $tweet->quotedTweet])
+            @endif
+
             {{-- Action buttons --}}
             <div class="flex items-center gap-8 mt-3" onclick="event.stopPropagation()">
 
@@ -60,19 +76,30 @@
 
                 {{-- Retweet --}}
                 @php $retweeted = $tweet->retweets->contains('user_id', Auth::id()); @endphp
-                <form method="POST" action="{{ route('retweets.toggle', $tweet) }}">
-                    @csrf
-                    <button type="submit"
-                        class="flex items-center gap-1.5 group transition {{ $retweeted ? 'text-green-500' : 'text-gray-400 hover:text-green-500' }}">
+                <details class="relative">
+                    <summary class="list-none cursor-pointer flex items-center gap-1.5 group transition {{ $retweeted ? 'text-green-500' : 'text-gray-400 hover:text-green-500' }}">
                         <div class="p-1.5 rounded-full group-hover:bg-green-50 transition">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                       d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
                             </svg>
                         </div>
-                        <span class="text-xs">{{ $tweet->retweets->count() }}</span>
-                    </button>
-                </form>
+                        <span class="text-xs">{{ $tweet->retweets->count() + $tweet->quotes()->count() }}</span>
+                    </summary>
+                    <div class="absolute left-0 top-full mt-1 w-40 bg-white rounded-xl shadow-lg border border-gray-200 z-20 overflow-hidden">
+                        <form method="POST" action="{{ route('retweets.toggle', $tweet) }}">
+                            @csrf
+                            <button type="submit"
+                                class="w-full text-left px-4 py-3 text-sm hover:bg-gray-100 transition">
+                                {{ $retweeted ? 'Undo Retweet' : 'Retweet' }}
+                            </button>
+                        </form>
+                        <a href="{{ route('tweets.quote', $tweet) }}"
+                           class="block px-4 py-3 text-sm hover:bg-gray-100 transition">
+                            Quote Tweet
+                        </a>
+                    </div>
+                </details>
 
                 {{-- Like --}}
                 @php $liked = $tweet->likes->contains('user_id', Auth::id()); @endphp
@@ -91,6 +118,22 @@
                     </button>
                 </form>
 
+                {{-- Bookmark --}}
+                @php $bookmarked = Auth::user()->hasBookmarked($tweet); @endphp
+                <form method="POST" action="{{ route('bookmarks.toggle', $tweet) }}">
+                    @csrf
+                    <button type="submit"
+                        title="{{ $bookmarked ? 'Remove Bookmark' : 'Bookmark' }}"
+                        class="flex items-center gap-1.5 group transition {{ $bookmarked ? 'text-blue-500' : 'text-gray-400 hover:text-blue-500' }}">
+                        <div class="p-1.5 rounded-full group-hover:bg-blue-50 transition">
+                            <svg class="w-4 h-4" fill="{{ $bookmarked ? 'currentColor' : 'none' }}"
+                                 stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                      d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-4-7 4V5z"/>
+                            </svg>
+                        </div>
+                    </button>
+                </form>
             </div>
         </div>
     </div>

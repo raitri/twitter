@@ -9,7 +9,7 @@ class Tweet extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['user_id', 'body', 'image'];
+    protected $fillable = ['user_id', 'body', 'image', 'quoted_tweet_id'];
 
     public function user()
     {
@@ -29,6 +29,21 @@ class Tweet extends Model
     public function comments()
     {
         return $this->hasMany(Comment::class);
+    }
+
+    public function bookmarks()
+    {
+        return $this->hasMany(Bookmark::class);
+    }
+
+    public function quotedTweet()
+    {
+        return $this->belongsTo(Tweet::class, 'quoted_tweet_id');
+    }
+
+    public function quotes()
+    {
+        return $this->hasMany(Tweet::class, 'quoted_tweet_id');
     }
 
     public function getLinkedBodyAttribute(): string

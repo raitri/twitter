@@ -17,7 +17,7 @@ class TweetController extends Controller
         $followingIds = $user->followings()->pluck('users.id');
         $followingIds->push($user->id);
 
-        $tweets = Tweet::with(['user', 'likes', 'retweets', 'comments'])
+        $tweets = Tweet::with(['user', 'likes', 'retweets', 'comments', 'quotedTweet.user'])
             ->whereIn('user_id', $followingIds)
             ->latest()
             ->paginate(20);
@@ -51,10 +51,69 @@ class TweetController extends Controller
         return back()->with('success', 'Your tweet was posted!');
     }
 
+    /** Show the quote tweet composer */
+    public function quote(Tweet $tweet)
+    {
+        $tweet->load('user');
+
+        return view('tweets.quote', compact('tweet'));
+    }
+
+    /** Post a quote tweet */
+    public function storeQuote(Request $request, Tweet $tweet)
+    {
+        $validated = $request->validate([
+            'body'  => 'required|string|max:280',
+            'image' => 'nullable|image|max:4096',
+        ]);
+
+        $imagePath = null;
+
+        if ($request->hasFile('image')) {
+            $imagePath = $request->file('image')->store('tweet-images', 'public');
+        }
+
+        Auth::user()->tweets()->create([
+            'body'            => $validated['body'],
+            'image'           => $imagePath,
+            'quoted_tweet_id' => $tweet->id,
+        ]);
+
+        return redirect()
+            ->route('home')
+            ->with('success', 'Your quote tweet was posted!');
+    }
+
+    /** Pin or unpin a tweet */
+    public function togglePin(Tweet $tweet)
+    {
+        abort_if($tweet->user_id !== Auth::id(), 403);
+
+        $user = Auth::user();
+
+        if ($user->pinned_tweet_id == $tweet->id) {
+            $user->pinned_tweet_id = null;
+            $user->save();
+
+            return back()->with(
+                'success',
+                'Tweet unpinned from your profile.'
+            );
+        }
+
+        $user->pinned_tweet_id = $tweet->id;
+        $user->save();
+
+        return back()->with(
+            'success',
+            'Tweet pinned to your profile.'
+        );
+    }
+
     /** Single tweet with all its replies */
     public function show(Tweet $tweet)
     {
-        $tweet->load(['user', 'likes', 'retweets', 'comments.user']);
+        $tweet->load(['user', 'likes', 'retweets', 'comments.user', 'quotedTweet.user']);
         return view('tweets.show', compact('tweet'));
     }
 
@@ -69,7 +128,7 @@ class TweetController extends Controller
     /** Explore */
     public function explore()
     {
-        $tweets = Tweet::with(['user', 'likes', 'retweets', 'comments'])
+        $tweets = Tweet::with(['user', 'likes', 'retweets', 'comments', 'quotedTweet.user'])
             ->latest()
             ->paginate(20);
 

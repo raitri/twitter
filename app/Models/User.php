@@ -40,6 +40,34 @@ class User extends Authenticatable
         return $this->hasMany(Retweet::class);
     }
 
+    public function bookmarks()
+    {
+        return $this->hasMany(Bookmark::class);
+    }
+
+    public function bookmarkedTweets()
+    {
+        return $this->belongsToMany(Tweet::class, 'bookmarks')
+            ->withTimestamps();
+    }
+
+    public function hasBookmarked(Tweet $tweet): bool
+    {
+        return $this->bookmarks()
+            ->where('tweet_id', $tweet->id)
+            ->exists();
+    }
+
+    public function pinnedTweet()
+    {
+        return $this->belongsTo(Tweet::class, 'pinned_tweet_id');
+    }
+
+    public function hasPinned(Tweet $tweet): bool
+    {
+        return $this->pinned_tweet_id == $tweet->id;
+    }
+
     public function comments()
     {
         return $this->hasMany(Comment::class);
