@@ -10,6 +10,7 @@ class BookmarkController extends Controller
     public function index()
     {
         $tweets = Auth::user()->bookmarkedTweets()
+            ->visibleTo(Auth::user())
             ->with([
                 'user',
                 'likes',
@@ -25,6 +26,7 @@ class BookmarkController extends Controller
 
     public function toggle(Tweet $tweet)
     {
+        abort_unless($tweet->isVisibleTo(Auth::user()), 404);
         $user = Auth::user();
 
         $existing = $user->bookmarks()

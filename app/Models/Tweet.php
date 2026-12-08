@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Builder;
 
 class Tweet extends Model
 {
@@ -55,5 +56,24 @@ class Tweet extends Model
             class="text-blue-500 hover:underline font-medium">#$1</a>',
             e($this->body)
         );
+    }
+    
+    public function isVisibleTo(?User $user): bool
+    {
+        return $this->user->canViewTweets($user);
+    }
+
+    public function scopeVisibleTo(Builder $query, ?User $user): Builder
+    {
+        return $query->whereHas('user', function ($query) use ($user) {
+            $query->where(function ($query) use ($user) {
+                $query->where('users.private_account', false);
+
+                if ($user) {
+                    $query->orWhere('users.id', $user->id)
+                        ->orWhereIn('users.id', $user->followings()->pluck('users.id'));
+                }
+            });
+        });
     }
 }

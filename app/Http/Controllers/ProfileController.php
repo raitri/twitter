@@ -12,15 +12,18 @@ class ProfileController extends Controller
     public function show(string $username)
     {
         $user = User::where('username', $username)->firstOrFail();
+        $canViewTweets = $user->canViewTweets(Auth::user());
 
         // Pinned tweet
         $pinnedTweet = $user->tweets()
+            ->visibleTo(Auth::user())
             ->with(['user','likes','retweets','comments','quotedTweet.user'])
             ->whereKey($user->pinned_tweet_id)
             ->first();
 
         // Own tweets
         $ownTweets = $user->tweets()
+            ->visibleTo(Auth::user())
             ->when($pinnedTweet, function ($query) use ($pinnedTweet) {
                 $query->where('id', '!=', $pinnedTweet->id);
             })
@@ -31,6 +34,9 @@ class ProfileController extends Controller
         // Retweeted tweets
         $retweetedTweets = $user->retweets()
             ->with(['tweet.user', 'tweet.likes', 'tweet.retweets', 'tweet.comments', 'tweet.quotedTweet.user'])
+            ->whereHas('tweet', function ($query) {
+                $query->visibleTo(Auth::user());
+            })
             ->get()
             ->filter(fn($r) =>
                 $r->tweet &&
@@ -40,6 +46,7 @@ class ProfileController extends Controller
 
         // Merge and sort newest first, then paginate manually
         $allTweets = $ownTweets->concat($retweetedTweets)
+            ->filter(fn($item) => $canViewTweets && $item['tweet'] && $item['tweet']->isVisibleTo(Auth::user()))
             ->sortByDesc('sort_time')
             ->values();
 
@@ -58,12 +65,13 @@ class ProfileController extends Controller
         $followingCount = $user->followings()->count();
         $tweetCount     = $user->tweets()->count();
 
-        return view('profile.show', compact('user', 'tweets', 'pinnedTweet', 'followersCount', 'followingCount', 'tweetCount'));
+        return view('profile.show', compact('user', 'tweets', 'pinnedTweet', 'followersCount', 'followingCount', 'tweetCount', 'canViewTweets'));
     }
 
     public function followers(string $username)
     {
         $user      = User::where('username', $username)->firstOrFail();
+        abort_unless($user->canViewTweets(Auth::user()), 403);
         $users     = $user->followers()->paginate(20);
         $listTitle = 'Followers';
         return view('profile.user-list', compact('user', 'users', 'listTitle'));
@@ -72,6 +80,7 @@ class ProfileController extends Controller
     public function following(string $username)
     {
         $user      = User::where('username', $username)->firstOrFail();
+        abort_unless($user->canViewTweets(Auth::user()), 403);
         $users     = $user->followings()->paginate(20);
         $listTitle = 'Following';
         return view('profile.user-list', compact('user', 'users', 'listTitle'));

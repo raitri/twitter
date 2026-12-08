@@ -22,7 +22,7 @@
             </a>
             <div>
                 <a href="{{ route('profile.show', $tweet->user->username) }}"
-                   class="font-bold hover:underline block">{{ $tweet->user->name }}</a>
+                   class="font-bold hover:underline block">{{ $tweet->user->name }} @include('components.private-lock', ['user' => $tweet->user])</a>
                 <p class="text-gray-500 text-sm"><span>@</span>{{ $tweet->user->username }}</p>
             </div>
         </div>
@@ -40,7 +40,7 @@
         @endif
 
         <p class="text-gray-400 text-sm mt-3">
-            {{ $tweet->created_at->format('g:i A · M j, Y') }}
+            <time class="local-time" datetime="{{ $tweet->created_at->toIso8601String() }}">{{ $tweet->created_at->format('g:i A · M j, Y') }}</time>
         </p>
 
         {{-- Stats --}}
@@ -65,6 +65,7 @@
                 </div>
             </a>
 
+            @if (!$tweet->user->private_account)
             @php $retweeted = $tweet->retweets->contains('user_id', Auth::id()); @endphp
             <details class="relative">
                 <summary class="list-none cursor-pointer flex items-center gap-1 group transition {{ $retweeted ? 'text-green-500' : 'text-gray-400 hover:text-green-500' }}">
@@ -89,6 +90,7 @@
                     </a>
                 </div>
             </details>
+            @endif
 
             @php $liked = $tweet->likes->contains('user_id', Auth::id()); @endphp
             <form method="POST" action="{{ route('likes.toggle', $tweet) }}">
@@ -177,7 +179,7 @@
                 <div class="flex-1 min-w-0">
                     <div class="flex items-center gap-1.5 flex-wrap">
                         <a href="{{ route('profile.show', $comment->user->username) }}"
-                           class="font-bold text-sm hover:underline">{{ $comment->user->name }}</a>
+                           class="font-bold text-sm hover:underline">{{ $comment->user->name }} @include('components.private-lock', ['user' => $comment->user])</a>
                         <span class="text-gray-500 text-sm"><span>@</span>{{ $comment->user->username }}</span>
                         <span class="text-gray-400 text-xs">·</span>
                         <span class="text-gray-400 text-xs">{{ $comment->created_at->diffForHumans() }}</span>

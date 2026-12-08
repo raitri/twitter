@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Tweet;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class SearchController extends Controller
 {
@@ -21,6 +22,7 @@ class SearchController extends Controller
                 ->get();
 
             $tweets = Tweet::with(['user', 'likes', 'retweets', 'comments'])
+                ->visibleTo(Auth::user())
                 ->where('body', 'like', "%{$query}%")
                 ->latest()
                 ->limit(20)

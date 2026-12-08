@@ -9,6 +9,7 @@ class LikeController extends Controller
 {
     public function toggle(Tweet $tweet)
     {
+        abort_unless($tweet->isVisibleTo(Auth::user()), 404);
         $user = Auth::user();
         $existing = $user->likes()->where('tweet_id', $tweet->id)->first();
 

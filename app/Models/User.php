@@ -88,6 +88,19 @@ class User extends Authenticatable
         return $this->followings()->where('following_id', $user->id)->exists();
     }
 
+    public function canViewTweets(?User $viewer): bool
+    {
+        if (!$this->private_account) {
+            return true;
+        }
+
+        if (!$viewer) {
+            return false;
+        }
+
+        return $viewer->id === $this->id || $viewer->isFollowing($this);
+    }
+
     public function hasLiked(Tweet $tweet): bool
     {
         return $this->likes()->where('tweet_id', $tweet->id)->exists();

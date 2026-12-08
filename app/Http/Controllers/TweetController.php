@@ -18,6 +18,7 @@ class TweetController extends Controller
         $followingIds->push($user->id);
 
         $tweets = Tweet::with(['user', 'likes', 'retweets', 'comments', 'quotedTweet.user'])
+            ->visibleTo($user)
             ->whereIn('user_id', $followingIds)
             ->latest()
             ->paginate(20);
@@ -54,6 +55,8 @@ class TweetController extends Controller
     /** Show the quote tweet composer */
     public function quote(Tweet $tweet)
     {
+        abort_unless($tweet->isVisibleTo(Auth::user()), 404);
+        abort_if($tweet->user->private_account, 403);
         $tweet->load('user');
 
         return view('tweets.quote', compact('tweet'));
@@ -62,6 +65,8 @@ class TweetController extends Controller
     /** Post a quote tweet */
     public function storeQuote(Request $request, Tweet $tweet)
     {
+        abort_unless($tweet->isVisibleTo(Auth::user()), 404);
+        abort_if($tweet->user->private_account, 403);
         $validated = $request->validate([
             'body'  => 'required|string|max:280',
             'image' => 'nullable|image|max:4096',
@@ -113,7 +118,11 @@ class TweetController extends Controller
     /** Single tweet with all its replies */
     public function show(Tweet $tweet)
     {
+        abort_unless($tweet->isVisibleTo(Auth::user()), 404);
         $tweet->load(['user', 'likes', 'retweets', 'comments.user', 'quotedTweet.user']);
+        $tweet->setRelation('comments', $tweet->comments->filter(function ($comment) {
+            return $comment->user->canViewTweets(Auth::user());
+        }));
         return view('tweets.show', compact('tweet'));
     }
 
@@ -129,6 +138,7 @@ class TweetController extends Controller
     public function explore()
     {
         $tweets = Tweet::with(['user', 'likes', 'retweets', 'comments', 'quotedTweet.user'])
+            ->visibleTo(Auth::user())
             ->latest()
             ->paginate(20);
 

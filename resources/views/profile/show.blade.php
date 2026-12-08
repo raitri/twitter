@@ -11,7 +11,7 @@
             </svg>
         </a>
         <div>
-            <h1 class="text-lg font-bold leading-tight">{{ $user->name }}</h1>
+            <h1 class="text-lg font-bold leading-tight">{{ $user->name }} @include('components.private-lock', ['user' => $user])</h1>
             <p class="text-gray-500 text-xs">{{ $tweetCount }} Tweets</p>
         </div>
     </div>
@@ -72,7 +72,7 @@
 
     {{-- Bio & meta --}}
     <div class="px-4 pb-4 border-b border-gray-200">
-        <h2 class="text-2xl font-bold">{{ $user->name }}</h2>
+        <h2 class="text-2xl font-bold">{{ $user->name }} @include('components.private-lock', ['user' => $user])</h2>
         <p class="text-gray-500 text-sm"><span>@</span>{{ $user->username }}</p>
 
         @if ($user->bio)
@@ -124,6 +124,13 @@
         </div>
     </div>
 
+    @if (!$canViewTweets)
+        <div class="p-12 max-w-md mx-auto">
+            <h2 class="text-2xl font-bold mb-2">These Tweets are protected</h2>
+            <p class="text-gray-500 text-sm">Only approved followers can see @<span>{{ $user->username }}</span>'s Tweets.</p>
+        </div>
+    @else
+
     {{-- Tweets tab --}}
     <div class="border-b border-gray-200">
         <div class="px-4 py-3 font-bold text-sm border-b-2 border-blue-500 text-blue-500 w-fit">
@@ -172,4 +179,5 @@
 
     <div class="p-4">{{ $tweets->links() }}</div>
 
+    @endif
 @endsection

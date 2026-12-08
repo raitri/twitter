@@ -18,10 +18,10 @@
             <a href="{{ route('home') }}"
                class="flex items-center gap-4 rounded-full px-4 py-3 text-lg font-medium hover:bg-gray-100 transition
                       {{ request()->routeIs('home') ? 'font-extrabold' : 'text-gray-800' }}">
-                <svg class="w-6 h-6 shrink-0" fill="{{ request()->routeIs('home') ? 'currentColor' : 'none' }}"
-                     stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                          d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/>
+                    <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
                 </svg>
                 Home
             </a>
@@ -29,8 +29,12 @@
             <a href="{{ route('explore') }}"
                class="flex items-center gap-4 rounded-full px-4 py-3 text-lg font-medium hover:bg-gray-100 transition
                       {{ request()->routeIs('explore') ? 'font-extrabold' : 'text-gray-800' }}">
-                <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="4" x2="20" y1="9" y2="9"/>
+                    <line x1="4" x2="20" y1="15" y2="15"/>
+                    <line x1="10" x2="8" y1="3" y2="21"/>
+                    <line x1="16" x2="14" y1="3" y2="21"/>
                 </svg>
                 Explore
             </a>
@@ -38,9 +42,10 @@
             <a href="{{ route('search') }}"
                class="flex items-center gap-4 rounded-full px-4 py-3 text-lg font-medium hover:bg-gray-100 transition
                       {{ request()->routeIs('search') ? 'font-extrabold' : 'text-gray-800' }}">
-                <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                          d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"/>
+                    <path d="m21 21-4.35-4.35"/>
                 </svg>
                 Search
             </a>
@@ -49,19 +54,19 @@
             <a href="{{ route('bookmarks.index') }}"
                class="flex items-center gap-4 rounded-full px-4 py-3 text-lg font-medium hover:bg-gray-100 transition
                       {{ request()->routeIs('bookmarks.*') ? 'font-extrabold' : 'text-gray-800' }}">
-                <svg class="w-6 h-6 shrink-0" fill="{{ request()->routeIs('bookmarks.*') ? 'currentColor' : 'none' }}"
-                     stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                          d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-4-7 4V5z"/>
+                <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
                 </svg>
                 Bookmarks
             </a>
             
             <a href="{{ route('profile.show', Auth::user()->username) }}"
                class="flex items-center gap-4 rounded-full px-4 py-3 text-lg font-medium text-gray-800 hover:bg-gray-100 transition">
-                <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                          d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="8" r="5"/>
+                    <path d="M20 21a8 8 0 0 0-16 0"/>
                 </svg>
                 Profile
             </a>
@@ -69,11 +74,10 @@
             <a href="{{ route('settings') }}"
                class="flex items-center gap-4 rounded-full px-4 py-3 text-lg font-medium hover:bg-gray-100 transition
                       {{ request()->routeIs('settings*') ? 'font-extrabold' : 'text-gray-800' }}">
-                <svg class="w-6 h-6 shrink-0" fill="{{ request()->routeIs('settings*') ? 'currentColor' : 'none' }}"
-                     stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                          d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.38a2 2 0 0 0-.73-2.73l-.15-.09a2 2 0 0 1-1-1.74v-.51a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+                    <circle cx="12" cy="12" r="3"/>
                 </svg>
                 Settings
             </a>
@@ -92,7 +96,7 @@
             <img src="{{ Auth::user()->avatar_url }}" alt=""
                  class="w-9 h-9 rounded-full object-cover shrink-0">
             <div class="flex-1 min-w-0">
-                <p class="font-bold text-sm truncate">{{ Auth::user()->name }}</p>
+                <p class="font-bold text-sm truncate">{{ Auth::user()->name }} @include('components.private-lock', ['user' => Auth::user()])</p>
                 <p class="text-gray-500 text-xs truncate"><span>@</span>{{ Auth::user()->username }}</p>
             </div>
             <form method="POST" action="{{ route('logout') }}">
@@ -210,6 +214,24 @@
         document.getElementById(prefix + '-preview').src = '';
         document.getElementById(prefix + '-image').value = '';
     }
+
+    document.querySelectorAll('.local-time').forEach(function (element) {
+        const date = new Date(element.dateTime);
+
+        const time = date.toLocaleTimeString('en-US', {
+            hour: 'numeric',
+            minute: '2-digit',
+            hour12: true
+        });
+
+        const day = date.toLocaleDateString('en-US', {
+            month: 'short',
+            day: 'numeric',
+            year: 'numeric'
+        });
+
+        element.textContent = time + ' · ' + day;
+    });
 </script>
 @endauth
 

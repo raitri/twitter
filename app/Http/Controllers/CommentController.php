@@ -11,6 +11,7 @@ class CommentController extends Controller
 {
     public function store(Request $request, Tweet $tweet)
     {
+        abort_unless($tweet->isVisibleTo(Auth::user()), 404);
         $validated = $request->validate([
             'body' => 'required|string|max:280',
         ]);

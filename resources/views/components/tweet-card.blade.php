@@ -14,7 +14,7 @@
             <div class="flex items-center gap-1.5 flex-wrap">
                 <a href="{{ route('profile.show', $tweet->user->username) }}"
                    onclick="event.stopPropagation()"
-                   class="font-bold text-gray-900 hover:underline text-sm">{{ $tweet->user->name }}</a>
+                   class="font-bold text-gray-900 hover:underline text-sm">{{ $tweet->user->name }} @include('components.private-lock', ['user' => $tweet->user])</a>
                 <span class="text-gray-500 text-sm"><span>@</span>{{ $tweet->user->username }}</span>
                 <span class="text-gray-400 text-sm">·</span>
                 <span class="text-gray-400 text-sm">{{ $tweet->created_at->diffForHumans() }}</span>
@@ -75,6 +75,7 @@
                 </a>
 
                 {{-- Retweet --}}
+                @if (!$tweet->user->private_account)
                 @php $retweeted = $tweet->retweets->contains('user_id', Auth::id()); @endphp
                 <details class="relative">
                     <summary class="list-none cursor-pointer flex items-center gap-1.5 group transition {{ $retweeted ? 'text-green-500' : 'text-gray-400 hover:text-green-500' }}">
@@ -100,6 +101,7 @@
                         </a>
                     </div>
                 </details>
+                @endif
 
                 {{-- Like --}}
                 @php $liked = $tweet->likes->contains('user_id', Auth::id()); @endphp
