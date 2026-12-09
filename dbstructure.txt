@@ -1,0 +1,67 @@
+users
+- id: BIGINT (PK)
+- name: VARCHAR(255)
+- username: VARCHAR(255) UNIQUE
+- email: VARCHAR(255) UNIQUE
+- email_verified_at: TIMESTAMP NULL
+- password: VARCHAR(255)
+- bio: TEXT NULL
+- location: VARCHAR(255) NULL
+- website: VARCHAR(255) NULL
+- avatar: VARCHAR(255) NULL
+- header_image: VARCHAR(255) NULL
+- private_account: BOOLEAN
+- email_notifications: BOOLEAN
+- pinned_tweet_id: BIGINT NULL (FK > tweets.id)
+- remember_token: VARCHAR(100) NULL
+- created_at: TIMESTAMP
+- updated_at: TIMESTAMP
+
+tweets
+- id: BIGINT (PK)
+- user_id: BIGINT (FK > users.id)
+- body: TEXT
+- image: VARCHAR(255) NULL
+- quoted_tweet_id: BIGINT NULL (FK > tweets.id)
+- created_at: TIMESTAMP
+- updated_at: TIMESTAMP
+
+likes
+- id: BIGINT (PK)
+- user_id: BIGINT (FK > users.id)
+- tweet_id: BIGINT (FK > tweets.id)
+- created_at: TIMESTAMP
+- updated_at: TIMESTAMP
+- UNIQUE (user_id, tweet_id)
+
+retweets
+- id: BIGINT (PK)
+- user_id: BIGINT (FK > users.id)
+- tweet_id: BIGINT (FK > tweets.id)
+- created_at: TIMESTAMP
+- updated_at: TIMESTAMP
+- UNIQUE (user_id, tweet_id)
+
+comments
+- id: BIGINT (PK)
+- user_id: BIGINT (FK > users.id)
+- tweet_id: BIGINT (FK > tweets.id)
+- body: TEXT
+- created_at: TIMESTAMP
+- updated_at: TIMESTAMP
+
+follows
+- id: BIGINT (PK)
+- follower_id: BIGINT (FK > users.id)
+- following_id: BIGINT (FK > users.id)
+- created_at: TIMESTAMP
+- updated_at: TIMESTAMP
+- UNIQUE (follower_id, following_id)
+
+bookmarks
+- id: BIGINT (PK)
+- user_id: BIGINT (FK > users.id)
+- tweet_id: BIGINT (FK > tweets.id)
+- created_at: TIMESTAMP
+- updated_at: TIMESTAMP
+- UNIQUE (user_id, tweet_id)
